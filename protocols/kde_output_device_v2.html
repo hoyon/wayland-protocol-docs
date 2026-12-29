@@ -304,6 +304,16 @@
       <a href="#i:kde_output_device_mode_v2" class="link blue underline-hover lh-copy">kde_output_device_mode_v2</a>
 
       
+        <div>
+          <a href="#rh:kde_output_device_mode_v2" class="link blue underline-hover lh-copy pl3">Requests</a>
+        </div>
+        <ul class="list pl4">
+          
+          <li>
+            <a href="#r:kde_output_device_mode_v2:release" class="link blue underline-hover lh-copy">release</a>
+          </li>
+          
+        </ul>
       
 
       
@@ -1691,6 +1701,10 @@ compositor is still able to scan out directly client surfaces.
                   KDE_OUTPUT_DEVICE_V2_CAPABILITY_ABM_LEVEL  <span class="green">/* if this outputdevice supports the abm level setting */</span> 
                 </div>
               
+                <div class="f6 lh-copy code">
+                  KDE_OUTPUT_DEVICE_V2_CAPABILITY_DISABLE  <span class="green">/* if this outputdevice supports being enabled/disabled */</span> 
+                </div>
+              
 
               <div class="f6 lh-copy ws-pre-line code mt3">Describes what capabilities this device has.
 </div>
@@ -1884,6 +1898,32 @@ in which properties are sent.
 </div>
 
         
+          <h3 class=" f5 lh-title" id="rh:kde_output_device_mode_v2">Requests</h3>
+          <ul class="list pl0">
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="r:kde_output_device_mode_v2:release">
+                <a href="#r:kde_output_device_mode_v2:release" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  release
+                </div>
+                <div class="f5 ml2">
+                  destroy mode
+                </div>
+              </div>
+              
+<div class="f6 lh-copy code">
+  <span>void </span><span class="dark-blue">kde_output_device_mode_v2_release</span>(
+    
+      <div class="ws-pre-wrap">    <span class="purple">struct kde_output_device_mode_v2*</span> kde_output_device_mode_v2</div>
+    
+  )
+</div>
+              <div class="f6 lh-copy ws-pre-line code">Notifies the compositor that this mode will not be used anymore.
+</div>
+            </li>
+            
+          </ul>
         
 
         
@@ -1973,6 +2013,9 @@ sent if the mode has a fixed refresh rate.
               <div class="f6 lh-copy ws-pre-line code mt3">The compositor will destroy the object immediately after sending this
 event, so it will become invalid and the client should release any
 resources associated with it.
+
+The client should call the kde_output_device_mode_v2.release request
+after receiving this event.
 </div>
             </li>
             

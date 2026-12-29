@@ -430,6 +430,11 @@ compositor (e.g. fastest rate), or 0 if no such rate exists.
 For version 1, if the output does not have a constant refresh rate,
 the refresh argument must be zero.
 
+If the &#x27;fixed_rate&#x27; flag is set, then the refresh argument is
+the output&#x27;s constant refresh rate. If the &#x27;variable_rate&#x27; flag
+is set, then the refresh argument is the output&#x27;s fastest refresh
+rate.
+
 The 64-bit value combined from seq_hi and seq_lo is the value
 of the output&#x27;s vertical retrace counter when the content
 update was first scanned out to the display. This value must
@@ -496,6 +501,14 @@ and seq_lo must be zero.
               
                 <div class="f6 lh-copy code">
                   WP_PRESENTATION_FEEDBACK_KIND_ZERO_COPY  
+                </div>
+              
+                <div class="f6 lh-copy code">
+                  WP_PRESENTATION_FEEDBACK_KIND_FIXED_RATE  
+                </div>
+              
+                <div class="f6 lh-copy code">
+                  WP_PRESENTATION_FEEDBACK_KIND_VARIABLE_RATE  
                 </div>
               
 

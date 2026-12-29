@@ -502,7 +502,7 @@ based surface roles.
 While xdg_surface itself is not a role, the corresponding surface may
 only be assigned a role extending xdg_surface, such as xdg_toplevel or
 xdg_popup. It is illegal to create an xdg_surface for a wl_surface which
-already has anassigned role and this will result in a role error.
+already has an assigned role and this will result in a role error.
 
 See the documentation of xdg_surface for more details about what an
 xdg_surface is and how it is used.
@@ -2199,6 +2199,8 @@ If the width or height arguments are zero, it means the client
 should decide its own window dimension. This may happen when the
 compositor needs to configure the state of the surface but doesn&#x27;t
 have any information about any previous or expected dimension.
+
+The width and height must be greater than or equal to zero.
 
 The states listed in the event specify how the width/height
 arguments should be interpreted, and possibly how it should be

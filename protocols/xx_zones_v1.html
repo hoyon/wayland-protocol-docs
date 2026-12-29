@@ -365,6 +365,13 @@ The lifetime of a zone item is tied to its referenced item (usually
 a toplevel).
 When the reference is destroyed, the compositor must send a &#x27;closed&#x27;
 event and the zone item becomes inert.
+
+All item coordinates used by this interface refer to the top-left
+corner of the item&#x27;s frame, that is the item surface extended by the
+extents reported in the &#x27;frame_extents&#x27; event. If the item has no
+frame, they refer to the top-left corner of the item surface. To
+obtain the position of the surface content, a client adds the left
+and top frame extents to the item position.
 </div>
 
         
@@ -409,7 +416,7 @@ it had already been emitted before a &#x27;closed&#x27; event.
                   set_position
                 </div>
                 <div class="f5 ml2">
-                  set a preferred item surface position
+                  set a preferred item position
                 </div>
               </div>
               
@@ -424,8 +431,8 @@ it had already been emitted before a &#x27;closed&#x27; event.
     
   )
 </div>
-              <div class="f6 lh-copy ws-pre-line code">Request a preferred position (x, y) for the specified item
-surface to be placed at, relative to its associated zone.
+              <div class="f6 lh-copy ws-pre-line code">Request a preferred position (x, y) for the frame of the specified
+item to be placed at, relative to its associated zone.
 This state is double-buffered and is applied on the next
 wl_surface.commit of the surface represented by &#x27;item&#x27;.
 
@@ -458,11 +465,15 @@ by the compositor while the user is interacting with the affected item
 surface (e.g. clicking &amp; dragging within the window, or resizing it).
 
 After a call to this request, a &#x27;position&#x27; event must be emitted with the
-item&#x27;s new actual position.
+item&#x27;s new actual position, once the request has been applied. If the
+item already is at the requested (or sanitized) position, the request
+is considered successful and a &#x27;position&#x27; event must still be emitted.
 If the current item has no zone associated with it, a &#x27;position_failed&#x27;
-event must be emitted.
-If the compositor did not move the item at all, not even with sanitized
-values, a &#x27;position_failed&#x27; event must be emitted as well.
+event must be emitted instead.
+If the compositor refused to move the item at all, not even to sanitized
+coordinates (e.g. because compositor policy does not allow the item to
+be moved in its current state), a &#x27;position_failed&#x27; event must be
+emitted as well.
 </div>
             </li>
             
@@ -544,7 +555,7 @@ with a zone.
               
 
               <div class="f6 lh-copy ws-pre-line code mt3">This event notifies the client of the current position (x, y) of
-the item relative to its zone.
+the item&#x27;s frame relative to its zone.
 Coordinates are relative to the zone this item belongs to, and only
 valid within it.
 Negative coordinates are possible, if the user has moved an item
@@ -572,9 +583,9 @@ with a zone.
 
               
 
-              <div class="f6 lh-copy ws-pre-line code mt3">The compositor was unable to set the position of this item entirely,
-and could not even find sanitized coordinates to place the item at
-instead.
+              <div class="f6 lh-copy ws-pre-line code mt3">The compositor did not apply a &#x27;set_position&#x27; request at all, not
+even with sanitized coordinates, and the item remains at its previous
+position.
 
 This event will also be emitted if &#x27;set_position&#x27; was called while the
 item had no zone associated with it.

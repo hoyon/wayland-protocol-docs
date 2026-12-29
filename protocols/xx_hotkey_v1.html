@@ -1,0 +1,807 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>xx_hotkey_v1</title>
+
+    <link rel="stylesheet" href="/wayland-protocol-docs/main.css">
+     
+  </head>
+  <body class="black-70 flex sans-serif ph4-l">
+    <div id="sidebar" class="w-20">
+      <div class="fixed vh-100 overflow-y-auto w-20">
+        <a href="/wayland-protocol-docs/" class="f4 link near-black dim lh-title db mt3">
+          Home
+        </a>
+        
+  <div class="ph2">
+    
+
+<div>
+  <ul class="list pl0">
+  
+    <li>
+      <a href="#i:xx_hotkey_manager_v1" class="link blue underline-hover lh-copy">xx_hotkey_manager_v1</a>
+
+      
+        <div>
+          <a href="#rh:xx_hotkey_manager_v1" class="link blue underline-hover lh-copy pl3">Requests</a>
+        </div>
+        <ul class="list pl4">
+          
+          <li>
+            <a href="#r:xx_hotkey_manager_v1:destroy" class="link blue underline-hover lh-copy">destroy</a>
+          </li>
+          
+          <li>
+            <a href="#r:xx_hotkey_manager_v1:set_app_id" class="link blue underline-hover lh-copy">set_app_id</a>
+          </li>
+          
+          <li>
+            <a href="#r:xx_hotkey_manager_v1:create_hotkey" class="link blue underline-hover lh-copy">create_hotkey</a>
+          </li>
+          
+        </ul>
+      
+
+      
+      
+
+      
+        <div>
+          <a href="#enumh:xx_hotkey_manager_v1" class="link blue underline-hover lh-copy pl3">Enums</a>
+        </div>
+        <ul class="list pl4">
+          
+          <li>
+            <a href="#enum:xx_hotkey_manager_v1:error" class="link blue underline-hover lh-copy">error</a>
+          </li>
+          
+          <li>
+            <a href="#enum:xx_hotkey_manager_v1:modifiers" class="link blue underline-hover lh-copy">modifiers</a>
+          </li>
+          
+        </ul>
+      
+    </li>
+  
+    <li>
+      <a href="#i:xx_hotkey_v1" class="link blue underline-hover lh-copy">xx_hotkey_v1</a>
+
+      
+        <div>
+          <a href="#rh:xx_hotkey_v1" class="link blue underline-hover lh-copy pl3">Requests</a>
+        </div>
+        <ul class="list pl4">
+          
+          <li>
+            <a href="#r:xx_hotkey_v1:destroy" class="link blue underline-hover lh-copy">destroy</a>
+          </li>
+          
+          <li>
+            <a href="#r:xx_hotkey_v1:set_description" class="link blue underline-hover lh-copy">set_description</a>
+          </li>
+          
+          <li>
+            <a href="#r:xx_hotkey_v1:set_seat" class="link blue underline-hover lh-copy">set_seat</a>
+          </li>
+          
+          <li>
+            <a href="#r:xx_hotkey_v1:set_key_trigger" class="link blue underline-hover lh-copy">set_key_trigger</a>
+          </li>
+          
+          <li>
+            <a href="#r:xx_hotkey_v1:set_button_trigger" class="link blue underline-hover lh-copy">set_button_trigger</a>
+          </li>
+          
+          <li>
+            <a href="#r:xx_hotkey_v1:commit" class="link blue underline-hover lh-copy">commit</a>
+          </li>
+          
+        </ul>
+      
+
+      
+        <div>
+          <a href="#eh:xx_hotkey_v1" class="link blue underline-hover lh-copy pl3">Events</a>
+        </div>
+        <ul class="list pl4">
+          
+          <li>
+            <a href="#e:xx_hotkey_v1:bound" class="link blue underline-hover lh-copy">bound</a>
+          </li>
+          
+          <li>
+            <a href="#e:xx_hotkey_v1:denied" class="link blue underline-hover lh-copy">denied</a>
+          </li>
+          
+          <li>
+            <a href="#e:xx_hotkey_v1:revoked" class="link blue underline-hover lh-copy">revoked</a>
+          </li>
+          
+          <li>
+            <a href="#e:xx_hotkey_v1:triggered" class="link blue underline-hover lh-copy">triggered</a>
+          </li>
+          
+          <li>
+            <a href="#e:xx_hotkey_v1:released" class="link blue underline-hover lh-copy">released</a>
+          </li>
+          
+        </ul>
+      
+
+      
+        <div>
+          <a href="#enumh:xx_hotkey_v1" class="link blue underline-hover lh-copy pl3">Enums</a>
+        </div>
+        <ul class="list pl4">
+          
+          <li>
+            <a href="#enum:xx_hotkey_v1:error" class="link blue underline-hover lh-copy">error</a>
+          </li>
+          
+          <li>
+            <a href="#enum:xx_hotkey_v1:deny_reason" class="link blue underline-hover lh-copy">deny_reason</a>
+          </li>
+          
+        </ul>
+      
+    </li>
+  
+  </ul>
+</div>
+  </div>
+
+      </div>
+    </div>
+
+    <main id="content" class="mh4 w-80">
+      
+  <div class="ph2">
+    <h1 class="f1 lh-title">xx_hotkey_v1</h1>
+    <ul class="list pl0">
+      
+      <li class="mt4">
+        <h2 class="f2 lh-copy hide-child relative flex items-baseline" id="i:xx_hotkey_manager_v1">
+          <a href="#i:xx_hotkey_manager_v1" class="link dim black-70 child pr2 absolute left--2">#</a>
+          xx_hotkey_manager_v1
+        </h2>
+        <div class="f6 lh-copy ws-pre-line code">Identifies the application and creates global hotkeys.
+</div>
+
+        
+          <h3 class=" f5 lh-title" id="rh:xx_hotkey_manager_v1">Requests</h3>
+          <ul class="list pl0">
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="r:xx_hotkey_manager_v1:destroy">
+                <a href="#r:xx_hotkey_manager_v1:destroy" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  destroy
+                </div>
+                <div class="f5 ml2">
+                  destroy the manager
+                </div>
+              </div>
+              
+<div class="f6 lh-copy code">
+  <span>void </span><span class="dark-blue">xx_hotkey_manager_v1_destroy</span>(
+    
+      <div class="ws-pre-wrap">    <span class="purple">struct xx_hotkey_manager_v1*</span> xx_hotkey_manager_v1</div>
+    
+  )
+</div>
+              <div class="f6 lh-copy ws-pre-line code">Destroy the manager object. Hotkey objects created through this manager
+are unaffected and remain valid.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="r:xx_hotkey_manager_v1:set_app_id">
+                <a href="#r:xx_hotkey_manager_v1:set_app_id" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  set_app_id
+                </div>
+                <div class="f5 ml2">
+                  set the application identifier
+                </div>
+              </div>
+              
+<div class="f6 lh-copy code">
+  <span>void </span><span class="dark-blue">xx_hotkey_manager_v1_set_app_id</span>(
+    
+      <div class="ws-pre-wrap">    <span class="purple">struct xx_hotkey_manager_v1*</span> xx_hotkey_manager_v1,</div>
+    
+      <div class="ws-pre-wrap">    <span class="purple">const char*</span> app_id <span class="green">/* advisory application identifier (should be the desktop file ID) */</span></div>
+    
+  )
+</div>
+              <div class="f6 lh-copy ws-pre-line code">Identify the application, for use in compositor policy and user-facing
+audit interfaces. It applies to every hotkey created by this manager.
+
+Optional; if sent, it must not be empty, must be sent at most once, and
+must be sent before the first commit, so that every policy decision
+sees the same identity.
+
+Where the application has a desktop entry, app_id should be its desktop
+file ID as defined by the freedesktop.org Desktop Entry specification,
+matching the convention used by xdg_toplevel.set_app_id.
+
+It is advisory and may be spoofed; a compositor that needs a trustworthy
+identity should obtain it through the security-context mechanism.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="r:xx_hotkey_manager_v1:create_hotkey">
+                <a href="#r:xx_hotkey_manager_v1:create_hotkey" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  create_hotkey
+                </div>
+                <div class="f5 ml2">
+                  create a hotkey
+                </div>
+              </div>
+              
+<div class="f6 lh-copy code">
+  <span>struct xx_hotkey_v1* </span><span class="dark-blue">xx_hotkey_manager_v1_create_hotkey</span>(
+    
+      <div class="ws-pre-wrap">    <span class="purple">struct xx_hotkey_manager_v1*</span> xx_hotkey_manager_v1</div>
+    
+  )
+</div>
+              <div class="f6 lh-copy ws-pre-line code">Create a new hotkey object. No binding exists and no input events are
+sent before the first successful commit.
+</div>
+            </li>
+            
+          </ul>
+        
+
+        
+
+        
+
+        
+          <h3 class=" f5 lh-title" id="enumh:xx_hotkey_manager_v1">Enums</h3>
+          <ul class="list pl0">
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="enum:xx_hotkey_manager_v1:error">
+                <a href="#enum:xx_hotkey_manager_v1:error" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  error
+                </div>
+                <div class="f5 ml2">
+                  illegal request sequences
+                </div>
+              </div>
+
+              
+                <div class="f6 lh-copy code">
+                  XX_HOTKEY_MANAGER_V1_ERROR_INVALID_APP_ID  <span class="green">/* the app id was empty, set more than once, or set after a hotkey was committed */</span> 
+                </div>
+              
+
+              <div class="f6 lh-copy ws-pre-line code mt3">Fatal protocol errors.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="enum:xx_hotkey_manager_v1:modifiers">
+                <a href="#enum:xx_hotkey_manager_v1:modifiers" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  modifiers
+                </div>
+                <div class="f5 ml2">
+                  modifier keys required by a trigger
+                </div>
+              </div>
+
+              
+                <div class="f6 lh-copy code">
+                  XX_HOTKEY_MANAGER_V1_MODIFIERS_SHIFT  <span class="green">/* the Shift modifier */</span> 
+                </div>
+              
+                <div class="f6 lh-copy code">
+                  XX_HOTKEY_MANAGER_V1_MODIFIERS_CTRL  <span class="green">/* the Control modifier */</span> 
+                </div>
+              
+                <div class="f6 lh-copy code">
+                  XX_HOTKEY_MANAGER_V1_MODIFIERS_ALT  <span class="green">/* the Alt modifier */</span> 
+                </div>
+              
+                <div class="f6 lh-copy code">
+                  XX_HOTKEY_MANAGER_V1_MODIFIERS_SUPER  <span class="green">/* the Super/Logo modifier */</span> 
+                </div>
+              
+
+              <div class="f6 lh-copy ws-pre-line code mt3">A bitmask of the modifiers that must be held for the trigger to fire.
+The match is exact: a trigger does not fire while a modifier outside
+its mask is held, so Super+Space does not fire on Super+Shift+Space.
+Bits outside this enum raise the &quot;invalid_trigger&quot; error.
+
+These are fixed, keymap-independent semantic bits. A compositor matches
+each bit against the corresponding modifier in its keyboard state as the
+keymap defines it; for the xkb_v1 keymap format that is shift -&gt;
+XKB_MOD_NAME_SHIFT, ctrl -&gt; XKB_MOD_NAME_CTRL, alt -&gt; XKB_MOD_NAME_ALT
+(&quot;Mod1&quot;), super -&gt; XKB_MOD_NAME_LOGO (&quot;Mod4&quot;).
+
+A client needs neither a wl_keyboard nor a keymap to describe a trigger.
+
+Lock modifiers (Caps Lock, Num Lock, Scroll Lock) are never part of a
+binding and are ignored when matching.
+</div>
+            </li>
+            
+          </ul>
+
+        
+
+      </li>
+      
+      <li class="mt4">
+        <h2 class="f2 lh-copy hide-child relative flex items-baseline" id="i:xx_hotkey_v1">
+          <a href="#i:xx_hotkey_v1" class="link dim black-70 child pr2 absolute left--2">#</a>
+          xx_hotkey_v1
+        </h2>
+        <div class="f6 lh-copy ws-pre-line code">Represents one global hotkey. The object is built up with set_* requests
+and applied with commit; a trigger is required, everything else is
+optional. Requests have no effect on the binding until commit is sent.
+
+Exactly one &quot;bound&quot; or &quot;denied&quot; event is sent per commit, in the order the
+commits were issued. While the hotkey is bound, &quot;triggered&quot; and &quot;released&quot;
+are sent as the trigger is activated. The compositor may send &quot;revoked&quot; at
+any time to withdraw the binding.
+</div>
+
+        
+          <h3 class=" f5 lh-title" id="rh:xx_hotkey_v1">Requests</h3>
+          <ul class="list pl0">
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="r:xx_hotkey_v1:destroy">
+                <a href="#r:xx_hotkey_v1:destroy" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  destroy
+                </div>
+                <div class="f5 ml2">
+                  release the hotkey
+                </div>
+              </div>
+              
+<div class="f6 lh-copy code">
+  <span>void </span><span class="dark-blue">xx_hotkey_v1_destroy</span>(
+    
+      <div class="ws-pre-wrap">    <span class="purple">struct xx_hotkey_v1*</span> xx_hotkey_v1</div>
+    
+  )
+</div>
+              <div class="f6 lh-copy ws-pre-line code">Release the binding and destroy the object.
+Destroying the object with a commit still in flight cancels it.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="r:xx_hotkey_v1:set_description">
+                <a href="#r:xx_hotkey_v1:set_description" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  set_description
+                </div>
+                <div class="f5 ml2">
+                  set the human-readable description
+                </div>
+              </div>
+              
+<div class="f6 lh-copy code">
+  <span>void </span><span class="dark-blue">xx_hotkey_v1_set_description</span>(
+    
+      <div class="ws-pre-wrap">    <span class="purple">struct xx_hotkey_v1*</span> xx_hotkey_v1,</div>
+    
+      <div class="ws-pre-wrap">    <span class="purple">const char*</span> description <span class="green">/* localized action description */</span></div>
+    
+  )
+</div>
+              <div class="f6 lh-copy ws-pre-line code">Set a human-readable, localized description of what the hotkey does
+(e.g. &quot;Toggle the launcher&quot;), for display in compositor user interface.
+Optional.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="r:xx_hotkey_v1:set_seat">
+                <a href="#r:xx_hotkey_v1:set_seat" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  set_seat
+                </div>
+                <div class="f5 ml2">
+                  restrict the hotkey to one seat
+                </div>
+              </div>
+              
+<div class="f6 lh-copy code">
+  <span>void </span><span class="dark-blue">xx_hotkey_v1_set_seat</span>(
+    
+      <div class="ws-pre-wrap">    <span class="purple">struct xx_hotkey_v1*</span> xx_hotkey_v1,</div>
+    
+      <div class="ws-pre-wrap">    <span class="purple">struct wl_seat*</span> seat <span class="green">/* target seat, or null for all of the client&#x27;s seats */</span></div>
+    
+  )
+</div>
+              <div class="f6 lh-copy ws-pre-line code">Restrict the hotkey to the given seat, or pass null for all of the
+client&#x27;s seats, virtual ones included. Optional; the default is null.
+If the given seat is removed, the compositor sends &quot;revoked&quot;.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="r:xx_hotkey_v1:set_key_trigger">
+                <a href="#r:xx_hotkey_v1:set_key_trigger" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  set_key_trigger
+                </div>
+                <div class="f5 ml2">
+                  trigger on a key
+                </div>
+              </div>
+              
+<div class="f6 lh-copy code">
+  <span>void </span><span class="dark-blue">xx_hotkey_v1_set_key_trigger</span>(
+    
+      <div class="ws-pre-wrap">    <span class="purple">struct xx_hotkey_v1*</span> xx_hotkey_v1,</div>
+    
+      <div class="ws-pre-wrap">    <span class="purple">uint32_t</span> keysym, <span class="green">/* keysym of the trigger key */</span></div>
+    
+      <div class="ws-pre-wrap">    <span class="purple">uint32_t</span> modifiers <span class="green">/* bitmask of required modifiers */</span></div>
+    
+  )
+</div>
+              <div class="f6 lh-copy ws-pre-line code">Describe the trigger as a key pressed while the given modifiers are
+held. Replaces any trigger previously described. Takes effect on the
+next commit.
+
+The keysym uses the numbering shared with the keymap delivered over
+wl_keyboard (for the xkb_v1 keymap format, an XKB_KEY_* value), in its
+unshifted form (XKB_KEY_b, not XKB_KEY_B). The compositor matches it
+against the keysym each key produces at its first shift level in any of
+the user&#x27;s layout groups, ignoring the effect Shift has on the key, so
+that Shift is handled through the modifier mask like every other
+modifier and a binding keeps firing after a layout group switch. A
+binding whose keysym no group of the current keymap produces stays
+bound and simply does not fire until the keymap changes again.
+
+The trigger fires on key press; the compositor does not wait to see
+whether another key follows. The press and the matching release are
+consumed and must not be delivered to the focused surface.
+
+The keysym may be one that contributes to modifier state, such as
+XKB_KEY_Super_L; whether it does is decided by the seat&#x27;s keymap. Such a
+trigger is a tap: it fires when the key is released, and only if no
+other key, button or axis event occurred while it was held. A
+compositor may additionally require that it was held no longer than
+some interval. The modifier mask is evaluated as the state before the
+key was pressed, so a lone left Super key is (XKB_KEY_Super_L, 0) and
+(XKB_KEY_Shift_L, ctrl) is a tap on Shift while Control is held.
+
+A tap is never consumed: the key must still update modifier state and
+reach the focused surface, so binding it does not stop it composing
+other shortcuts. &quot;triggered&quot; and &quot;released&quot; are sent together on
+release, so a tap cannot drive press-and-hold.
+
+A null keysym raises the &quot;invalid_trigger&quot; error.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="r:xx_hotkey_v1:set_button_trigger">
+                <a href="#r:xx_hotkey_v1:set_button_trigger" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  set_button_trigger
+                </div>
+                <div class="f5 ml2">
+                  trigger on a pointer button
+                </div>
+              </div>
+              
+<div class="f6 lh-copy code">
+  <span>void </span><span class="dark-blue">xx_hotkey_v1_set_button_trigger</span>(
+    
+      <div class="ws-pre-wrap">    <span class="purple">struct xx_hotkey_v1*</span> xx_hotkey_v1,</div>
+    
+      <div class="ws-pre-wrap">    <span class="purple">uint32_t</span> button, <span class="green">/* button code, as in wl_pointer.button */</span></div>
+    
+      <div class="ws-pre-wrap">    <span class="purple">uint32_t</span> modifiers <span class="green">/* bitmask of required modifiers */</span></div>
+    
+  )
+</div>
+              <div class="f6 lh-copy ws-pre-line code">Describe the trigger as a pointer button pressed while the given
+modifiers are held. Replaces any trigger previously described. Takes
+effect on the next commit.
+
+The button is a button code in the same space as wl_pointer.button.
+
+The press and the matching release are consumed and must not be
+delivered to the surface under the pointer.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="r:xx_hotkey_v1:commit">
+                <a href="#r:xx_hotkey_v1:commit" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  commit
+                </div>
+                <div class="f5 ml2">
+                  apply the hotkey
+                </div>
+              </div>
+              
+<div class="f6 lh-copy code">
+  <span>void </span><span class="dark-blue">xx_hotkey_v1_commit</span>(
+    
+      <div class="ws-pre-wrap">    <span class="purple">struct xx_hotkey_v1*</span> xx_hotkey_v1</div>
+    
+  )
+</div>
+              <div class="f6 lh-copy ws-pre-line code">Apply the state built up on this object. The compositor replies with
+exactly one &quot;bound&quot; or &quot;denied&quot; event per commit, in order.
+
+Sending commit before a trigger has been described raises the
+&quot;no_trigger&quot; error.
+
+Commit may be sent again to apply a changed trigger, description or
+seat, keeping the binding&#x27;s identity. Values set with set_* requests are
+retained across commits, accepted or denied, and each commit applies
+all of them; committing with nothing changed is accepted with &quot;bound&quot;.
+An established binding survives a rejected commit: the previous state
+stays active, so a denied reconfiguration never leaves the user with no
+hotkey.
+</div>
+            </li>
+            
+          </ul>
+        
+
+        
+          <h3 class=" f5 lh-title" id="eh:xx_hotkey_v1">Events</h3>
+          <ul class="list pl0">
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="e:xx_hotkey_v1:bound">
+                <a href="#e:xx_hotkey_v1:bound" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  bound
+                </div>
+                <div class="f5 ml2">
+                  the hotkey is now active
+                </div>
+              </div>
+
+              
+
+              <div class="f6 lh-copy ws-pre-line code mt3">The commit was accepted and the binding is active with the trigger that
+was committed. &quot;triggered&quot; and &quot;released&quot; events may follow.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="e:xx_hotkey_v1:denied">
+                <a href="#e:xx_hotkey_v1:denied" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  denied
+                </div>
+                <div class="f5 ml2">
+                  the commit was rejected
+                </div>
+              </div>
+
+              
+                <div class="f6 lh-copy code">
+                  <span class="purple">uint32_t</span> reason <span class="green">/* why it was rejected */</span> 
+                </div>
+              
+                <div class="f6 lh-copy code">
+                  <span class="purple">const char*</span> message <span class="green">/* optional human-readable detail for display (may be empty) */</span> 
+                </div>
+              
+
+              <div class="f6 lh-copy ws-pre-line code mt3">The committed trigger was not bound. Any previously established binding
+remains active with its previous trigger.
+
+message is an optional, advisory, human-readable explanation in the
+compositor&#x27;s locale, intended for verbatim display. It may be empty.
+Clients must not parse it; all programmatic behavior keys off reason.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="e:xx_hotkey_v1:revoked">
+                <a href="#e:xx_hotkey_v1:revoked" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  revoked
+                </div>
+                <div class="f5 ml2">
+                  a previously active hotkey was withdrawn
+                </div>
+              </div>
+
+              
+                <div class="f6 lh-copy code">
+                  <span class="purple">const char*</span> message <span class="green">/* optional human-readable detail for display (may be empty) */</span> 
+                </div>
+              
+
+              <div class="f6 lh-copy ws-pre-line code mt3">A binding that was previously &quot;bound&quot; is no longer active. No further
+input events will be sent for it. The client should destroy this object
+and must not silently commit the same trigger again; whether to retry
+is the user&#x27;s decision.
+
+message has the same meaning as in the &quot;denied&quot; event.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="e:xx_hotkey_v1:triggered">
+                <a href="#e:xx_hotkey_v1:triggered" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  triggered
+                </div>
+                <div class="f5 ml2">
+                  the hotkey fired
+                </div>
+              </div>
+
+              
+                <div class="f6 lh-copy code">
+                  <span class="purple">uint32_t</span> serial <span class="green">/* input serial for the activation */</span> 
+                </div>
+              
+                <div class="f6 lh-copy code">
+                  <span class="purple">uint32_t</span> time <span class="green">/* timestamp in milliseconds */</span> 
+                </div>
+              
+
+              <div class="f6 lh-copy ws-pre-line code mt3">The bound trigger fired. This event is sent once each time it fires; the
+compositor does not auto-repeat the hotkey.
+
+serial is an input serial that counts as a recent user interaction. A
+client may pass it to xdg_activation_token_v1.set_serial to raise or
+focus a surface, and a compositor should honor activation carried by it.
+
+time is the event timestamp, on the same millisecond clock as
+wl_pointer and wl_keyboard input events.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="e:xx_hotkey_v1:released">
+                <a href="#e:xx_hotkey_v1:released" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  released
+                </div>
+                <div class="f5 ml2">
+                  the hotkey was released
+                </div>
+              </div>
+
+              
+                <div class="f6 lh-copy code">
+                  <span class="purple">uint32_t</span> serial <span class="green">/* input serial for the activation */</span> 
+                </div>
+              
+                <div class="f6 lh-copy code">
+                  <span class="purple">uint32_t</span> time <span class="green">/* timestamp in milliseconds */</span> 
+                </div>
+              
+
+              <div class="f6 lh-copy ws-pre-line code mt3">The key or button of a previously triggered hotkey was released,
+regardless of modifier state. This enables press-and-hold uses such as
+push-to-talk; clients that only act on the initial firing may ignore
+it.
+
+serial and time have the same meaning as in the &quot;triggered&quot; event.
+</div>
+            </li>
+            
+          </ul>
+
+        
+
+        
+          <h3 class=" f5 lh-title" id="enumh:xx_hotkey_v1">Enums</h3>
+          <ul class="list pl0">
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="enum:xx_hotkey_v1:error">
+                <a href="#enum:xx_hotkey_v1:error" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  error
+                </div>
+                <div class="f5 ml2">
+                  illegal request sequences
+                </div>
+              </div>
+
+              
+                <div class="f6 lh-copy code">
+                  XX_HOTKEY_V1_ERROR_INVALID_TRIGGER  <span class="green">/* a null keysym, or unknown modifier bits */</span> 
+                </div>
+              
+                <div class="f6 lh-copy code">
+                  XX_HOTKEY_V1_ERROR_NO_TRIGGER  <span class="green">/* commit was sent before any trigger was described */</span> 
+                </div>
+              
+
+              <div class="f6 lh-copy ws-pre-line code mt3">Fatal protocol errors. A trigger that is merely unacceptable to the
+compositor is reported through &quot;denied&quot; and is not an error.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="enum:xx_hotkey_v1:deny_reason">
+                <a href="#enum:xx_hotkey_v1:deny_reason" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  deny_reason
+                </div>
+                <div class="f5 ml2">
+                  why a commit was rejected
+                </div>
+              </div>
+
+              
+                <div class="f6 lh-copy code">
+                  XX_HOTKEY_V1_DENY_REASON_ALREADY_BOUND  <span class="green">/* held by another hotkey the compositor treats as exclusive */</span> 
+                </div>
+              
+                <div class="f6 lh-copy code">
+                  XX_HOTKEY_V1_DENY_REASON_NOT_PERMITTED  <span class="green">/* the trigger is disallowed by compositor policy */</span> 
+                </div>
+              
+
+              <div class="f6 lh-copy ws-pre-line code mt3">A reason code describing why the commit got denied. The object remains
+valid, any previously established binding is unaffected, and the client
+may describe a different trigger and commit again.
+
+A compositor is not obliged to distinguish &quot;already_bound&quot; from
+&quot;not_permitted&quot; and may report the latter for both.
+</div>
+            </li>
+            
+          </ul>
+
+        
+
+      </li>
+      
+    </ul>
+
+    <h2 class="f4 lh-title">Copyright Info</h2>
+    <div class="f7 lh-copy ws-pre-line code">Copyright © 2026 Aurelien Brabant
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the &quot;Software&quot;),
+to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice (including the next
+paragraph) shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+</div>
+  </div>
+
+    </main>
+
+  </body>
+</html>

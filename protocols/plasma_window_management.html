@@ -251,6 +251,14 @@
             <a href="#e:org_kde_plasma_window:client_geometry" class="link blue underline-hover lh-copy">client_geometry</a>
           </li>
           
+          <li>
+            <a href="#e:org_kde_plasma_window:mapped" class="link blue underline-hover lh-copy">mapped</a>
+          </li>
+          
+          <li>
+            <a href="#e:org_kde_plasma_window:resource_class_changed" class="link blue underline-hover lh-copy">resource_class_changed</a>
+          </li>
+          
         </ul>
       
 
@@ -729,6 +737,10 @@ With version 17 this event is deprecated and will no longer be sent.
               
                 <div class="f6 lh-copy code">
                   ORG_KDE_PLASMA_WINDOW_MANAGEMENT_STATE_EXCLUDE_FROM_CAPTURE  
+                </div>
+              
+                <div class="f6 lh-copy code">
+                  ORG_KDE_PLASMA_WINDOW_MANAGEMENT_STATE_MOVABLE_ACROSS_SCREENS  
                 </div>
               
 
@@ -1304,8 +1316,6 @@ and its surface is unmapped.
               
 
               <div class="f6 lh-copy ws-pre-line code mt3">This event will be sent immediately after all initial state been sent to the client.
-If the Plasma window is already unmapped, the unmapped event will be sent before the
-initial_state event.
 </div>
             </li>
             
@@ -1574,6 +1584,47 @@ This is only set for XWayland windows.
 
               <div class="f6 lh-copy ws-pre-line code mt3">This event will be sent whenever the window geometry of this org_kde_plasma_window changes.
 The coordinates are in absolute coordinates of the windowing system.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="e:org_kde_plasma_window:mapped">
+                <a href="#e:org_kde_plasma_window:mapped" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  mapped
+                </div>
+                <div class="f5 ml2">
+                  ready for painting
+                </div>
+              </div>
+
+              
+
+              <div class="f6 lh-copy ws-pre-line code mt3">Specifies that the window is ready for painting. A window can be
+mapped some time later after getting created. This event may be sent
+before or after the initial_state event.
+</div>
+            </li>
+            
+            <li class="mt3">
+              <div class="flex items-baseline lh-title mb2 hide-child relative" id="e:org_kde_plasma_window:resource_class_changed">
+                <a href="#e:org_kde_plasma_window:resource_class_changed" class="link dim black-70 child pr1 absolute left--1 hash-link-entry">#</a>
+                <div class="f4">
+                  resource_class_changed
+                </div>
+                <div class="f5 ml2">
+                  X11 resource class has changed
+                </div>
+              </div>
+
+              
+                <div class="f6 lh-copy code">
+                  <span class="purple">const char*</span> resource_class <span class="green">/* resource class */</span> 
+                </div>
+              
+
+              <div class="f6 lh-copy ws-pre-line code mt3">This event will be sent when the X11 resource class of the window has changed.
+This is only set for XWayland windows.
 </div>
             </li>
             
